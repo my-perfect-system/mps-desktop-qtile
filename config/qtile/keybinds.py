@@ -1,5 +1,6 @@
 from libqtile.config import Key
 from libqtile.lazy import lazy
+import settings
 from helpers import to_urgent, spawn_once, toggle_gaming_mode
 from globals import (
     startup,
@@ -44,10 +45,17 @@ keys_f = [
     Key(a, "F5", spawn_once(lu), lazy.group["8"].toscreen(), desc="Lutris"),
     Key(a, "F6", spawn_once(st), lazy.group["8"].toscreen(), desc="Steam"),
     Key(a, "F7", spawn_once(ap), lazy.group["9"].toscreen(), desc="Music"),
-{% for dd in qtile_scratchpad_dropdowns %}
-    Key([], "{{ dd.key | default('F' ~ (loop.index + 3)) }}", lazy.group["scratchpad"].dropdown_toggle("{{ dd.name }}"), desc="{{ dd.name }}"),
-{% endfor %}
 ]
+
+for _dd in settings.SCRATCHPAD_DROPDOWNS:
+    keys_f.append(
+        Key(
+            [],
+            _dd["key"],
+            lazy.group["scratchpad"].dropdown_toggle(_dd["name"]),
+            desc=_dd["name"],
+        )
+    )
 
 
 keys_static = [

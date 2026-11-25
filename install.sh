@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Install qtile system prerequisites + the xsession desktop file.
+# Install qtile system prerequisites + deploy the per-user config.
 # Idempotent. OS-specific packages live in install-debian.sh / install-fedora.sh
 # and are installed best-effort first.
 #
-# NOTE: config/qtile and scripts/*.j2 are Ansible Jinja2 templates rendered by
-# the odem.desktop.qtile role from this clone (they need role variables); this
-# script does NOT deploy them. Standalone qtile installs build upstream qtile
-# yourself (see README).
+# Plain files, no templating: all site/user-specific values live in
+# config/qtile/settings.py (the single config spot); the shell scripts read
+# it at runtime. Upstream qtile itself is NOT installed here — build it from
+# https://github.com/qtile/qtile into a venv (see README; the
+# odem.desktop.qtile role automates that part).
 set -euo pipefail
 
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -42,5 +43,14 @@ if [[ "${ENABLE_XSESSION}" = 1 ]]; then
     ${SUDO} install -m 0644 "${SRC}/etc/qtile.desktop" /usr/share/xsessions/
 fi
 
-echo "mps-desktop-qtile prerequisites installed."
-echo "Config templates (config/qtile/*.j2) are rendered by the odem.desktop.qtile ansible role."
+#--- Per-user: qtile config + scripts --------------------------------------------
+# config/qtile/ mirrors ~/.config/qtile/, home/ mirrors ~/, scripts/ → ~/.local/bin
+XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-${HOME}/.config}"
+install -d -m 0700 "${XDG_CONFIG_HOME}/qtile" "${HOME}/.local/bin"
+install -m 0644 "${SRC}"/config/qtile/*.py "${XDG_CONFIG_HOME}/qtile/"
+install -m 0700 "${SRC}/home/.xinitrc" "${HOME}/.xinitrc"
+install -m 0700 "${SRC}/home/.xsessionrc" "${HOME}/.xsessionrc"
+install -m 0700 "${SRC}"/scripts/*.bash "${HOME}/.local/bin/"
+
+echo "mps-desktop-qtile prerequisites + per-user config installed."
+echo "Upstream qtile: build https://github.com/qtile/qtile into ~/.venvs/qtile (or use the odem.desktop.qtile role)."

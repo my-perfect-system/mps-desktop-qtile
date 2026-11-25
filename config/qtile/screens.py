@@ -4,6 +4,7 @@ from libqtile.lazy import lazy
 
 from widget_forticlient import WidgetFortinet
 from widget_kanata import WidgetKanata
+import settings
 
 # from helpers import normalize_window_title
 from globals import (
@@ -41,11 +42,11 @@ FORTICLIENT = True
 BATTERY = False
 KANATA = True
 NAME_NA = "N/A"
-NAME_ADM = "{{ qtile_vpn_admin_host }}"
+NAME_ADM = settings.VPN_ADMIN_HOST
 NAME_SSL_ADM = f"SSL {NAME_ADM}"
 NAME_SSO_ADM = f"{NAME_ADM} SSO"
-NAME_PUB = "{{ qtile_vpn_pub_host }}"
-FILE_KANATA_STATE = "{{ qtile_kanata_state_path }}"
+NAME_PUB = settings.VPN_PUB_HOST
+FILE_KANATA_STATE = settings.KANATA_STATE_PATH
 widgetconf = dict(
     font="JetBrainsMono Nerd Font",
     fontsize=FONTSIZE,

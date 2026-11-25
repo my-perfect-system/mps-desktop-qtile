@@ -1,12 +1,13 @@
 from libqtile import widget
 import subprocess
+import settings
 
 FORTICLIENT_WIDGET = None
 NAME_NA = "N/A"
-NAME_ADM = "{{ qtile_vpn_admin_host }}"
+NAME_ADM = settings.VPN_ADMIN_HOST
 NAME_SSL_ADM = f"SSL {NAME_ADM}"
 NAME_SSO_ADM = f"{NAME_ADM} SSO"
-NAME_PUB = "{{ qtile_vpn_pub_host }}"
+NAME_PUB = settings.VPN_PUB_HOST
 COLOR_LIGHTBLUE = "#0041C2"
 COLOR_GREEN = "#175229"
 COLOR_RED = "#ff7f7f"

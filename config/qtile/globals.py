@@ -1,4 +1,5 @@
 import os
+import settings
 
 ###############################################################################
 # Global options
@@ -46,7 +47,7 @@ st = "steam"
 tb = "thunderbird"
 tm = f"{home}/.local/bin/launch_kitty.bash"
 mux = f"{terminal} {home}/.local/bin/launch_tmux.bash"
-slh = f"{terminal} {home}/{{ qtile_screenlayout_hive_cmd }}"
+slh = f"{terminal} {home}/{settings.SCREENLAYOUT_HIVE_CMD}"
 xset = "xset r rate 250 50"
 
 rofiwindows = "rofi -show window"
@@ -67,11 +68,7 @@ spotifyprev = "dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /or
 spotifyplay = "dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.PlayPause"
 spotifystop = "dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.Stop"
 
-wallpapers = {
-{% for key, path in qtile_wallpaper_dict.items() %}
-    "{{ key }}": "{{ path }}",
-{% endfor %}
-}
+wallpapers = settings.WALLPAPERS
 
 # bar settings
 opacityBar = 1

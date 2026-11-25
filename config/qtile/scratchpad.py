@@ -1,5 +1,6 @@
 from libqtile.config import ScratchPad, DropDown
 from globals import tm
+import settings
 
 
 class MpsScratchpad(object):
@@ -22,9 +23,8 @@ class MpsScratchpad(object):
             ScratchPad(
                 "scratchpad",
                 [
-{% for dd in qtile_scratchpad_dropdowns %}
-                    DropDown("{{ dd.name }}", "{{ dd.cmd }}", **cfgPad),
-{% endfor %}
+                    DropDown(dd["name"], dd["cmd"], **cfgPad)
+                    for dd in settings.SCRATCHPAD_DROPDOWNS
                 ],
             ),
         )
