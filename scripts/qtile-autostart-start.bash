@@ -28,6 +28,12 @@ xset -dpms &
 $XSET_RATE &
 setxkbmap $KEYBOARD &
 
+# Systemd user session — activate graphical-session.target so user units
+# WantedBy it (mps-trayhub, ...) start with the session; import the X
+# display env first (plain qtile sessions do not activate the target).
+systemctl --user import-environment DISPLAY XAUTHORITY 2>/dev/null || true
+systemctl --user start graphical-session.target 2>/dev/null || true
+
 # dconf settings
 dconf load / <~/.config/dconf/config.ini
 
